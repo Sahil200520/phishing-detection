@@ -1,37 +1,42 @@
-# phishing-detection
+Phishing Detection
+
 A powerful Bash-based OSINT tool to analyze and detect phishing URLs using domain age, SSL scrutiny, URL structure, and VirusTotal API integration.
 
-#  Ultimate Phishing Analyzer (v3.0)
+Ultimate Phishing Analyzer (v3.0)
 
-**Ultimate Phishing Analyzer** ek advanced Bash-based OSINT (Open Source Intelligence) tool hai. Yeh tool kisi bhi suspicious URL ka deep analysis karta hai taaki phishing attacks aur malicious links ka pata lagaya ja sake.
+Ultimate Phishing Analyzer is an advanced Bash-based OSINT (Open Source Intelligence) tool. It performs deep analysis of any suspicious URL to identify phishing attacks and malicious links.
 
----
+Key Features
+URL Structure Analysis:
+Checks the length of the URL, detects the presence of @ symbols, and identifies if a raw IP address is being used instead of a domain name.
 
-##  Key Features
+Whois Domain Age:
+Retrieves the domain registration date. If the domain is less than 30 days old, it is marked as High Risk.
 
-* **URL Structure Analysis:** Check karta hai ki URL ki length kitni hai, usme `@` symbols hain ya nahi, aur kahin raw IP address toh use nahi ho raha.
-* **Whois Domain Age:** Domain ki registration date nikaalta hai. Agar domain 30 din se naya hai, toh use "High Risk" maana jaata hai.
-* **SSL/TLS Scrutiny:** SSL certificate check karta hai. Naye certificates ya specific issuers (jaise Let's Encrypt) par warning deta hai.
-* **Redirect Detection:** Check karta hai ki asli URL kisi dusre hidden URL par redirect toh nahi kar raha.
-* **VirusTotal Integration:** VirusTotal API ka use karke 70+ antivirus engines se URL ki reputation check karta hai.
+SSL/TLS Scrutiny:
+Examines the SSL certificate. Provides warnings for newly issued certificates or specific issuers (such as Let's Encrypt).
 
----
+Redirect Detection:
+Checks whether the original URL redirects to another hidden or suspicious URL.
 
-##  Installation & Usage
+VirusTotal Integration:
+Uses the VirusTotal API to check the URL’s reputation across 70+ antivirus engines.
 
-### 1. Prerequisites (Zaroori Tools)
-Sabse pehle apne terminal mein niche di gayi command run karein:
-```bash
+Installation & Usage
+1. Prerequisites (Required Tools)
+
+Run the following command in your terminal:
+
 sudo apt update && sudo apt install curl whois dnsutils openssl jq -y
 
-# Clone the repository
-git clone [https://github.com/Sahil200520/phishing-detection.git](https://github.com/Sahil200520/phishing-detection.git)
+2. Clone the Repository
+git clone https://github.com/Sahil200520/phishing-detection.git
 
-# Folder mein jaayein
+3. Navigate to the Folder
 cd phishing-detection
 
-# Execute permission dein
+4. Grant Execute Permission
 chmod +x phishing_analyzer.sh
 
-# Script ko run karein
-./phishing_analyzer.sh [https://suspicious-link.com](https://suspicious-link.com)
+5. Run the Script
+./phishing_analyzer.sh https://suspicious-link.com
